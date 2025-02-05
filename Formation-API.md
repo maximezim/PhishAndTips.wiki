@@ -34,7 +34,7 @@
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | None      | required  | object (JSON or YAML)   | N/A                                                                   |
+> | None      | required  | int                     | formation id                                                          |
 
 
 ##### Responses
