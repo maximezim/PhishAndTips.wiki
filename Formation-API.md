@@ -23,14 +23,14 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets details about the formation requested)</code></summary>
+ <summary><code>GET</code> <code><b>/{formationId}</b></code> <code>(gets details about the formation requested)</code></summary>
 
 #### Parameters
 
 
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | None      | required  | int                     | formation id                                                          |
+> | name        |  type     | data type               | description                                                           |
+> |-------------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | formationId | required  | int                     | The specific formation id                                             |
 
 
 #### Responses
@@ -43,7 +43,7 @@
 #### Example cURL
 
 > ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/{id}' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X GET 'http://localhost:8080/formation/{formationId}' -H 'Authorization: Bearer {jwt}'
 > ```
 
 </details>
@@ -71,14 +71,14 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets details about the quiz requested)</code></summary>
+ <summary><code>GET</code> <code><b>/{quizId}</b></code> <code>(gets details about the quiz requested)</code></summary>
 
 #### Parameters
 
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | None      | required  | int                     | quiz id                                                               |
+> | quizId    | required  | int                     | The specific quiz id                                                  |
 
 
 #### Responses
@@ -91,7 +91,7 @@
 #### Example cURL
 
 > ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/quiz/{id}' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X GET 'http://localhost:8080/formation/quiz/{quizId}' -H 'Authorization: Bearer {jwt}'
 > ```
 
 </details>
@@ -114,47 +114,37 @@
 #### Example cURL
 
 > ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/quizzes/scores/{userEmail}' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X GET 'http://localhost:8080/formation/quizzes/scores' -H 'Authorization: Bearer {jwt}'
 > ```
 
 </details>
 
-------------------------------------------------------------------------------------------
-
-### Setting score of the selected quiz for the connected user
-
 <details>
- <summary><code>POST</code> <code><b>/</b></code> <code>(set the score of the selected quiz for the connected user)</code></summary>
+ <summary><code>GET</code> <code><b>/{quizId}</b></code> <code>(gets the selected quiz score of the connected user)</code></summary>
 
 #### Parameters
 
+
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | None      | required  | int                     | quiz id                                                               |
+> | quizId    | required  | int                     | The specific quiz id                                                  |
 
 
 #### Responses
 
 > | http code     | content-type                      | response                                                            |
 > |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | string                            | Score saved successfully                                            |
-> | `500`         | string                            | Error saving score                                                  |
-> | `400`         | `json`                            | `{"timestamp": {string}, "status": 400, "error": "Bad Request", "path": "/formation/quiz/score"}`                                                 |
-
+> | `200`         | `float`                           | The corresponding float                                             |
+> | `404`         | N/A                               | N/A                                                                 |
 
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST "http://localhost:8080/formation/quiz/score" -H "Authorization: Bearer {jwt}" -H "Content-Type: application/json" --data-raw "{\"userEmail\": \"email.test@gmail.com\",\"quizId\": 1,\"score\": 2}"
+>  curl -L -X GET 'http://localhost:8080/formation/quiz/score/{quizId}' -H 'Authorization: Bearer {jwt}'
 > ```
 
 </details>
 
-
-
-------------------------------------------------------------------------------------------
-
-### Listing existing videos
 
 <details>
  <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory videos details)</code></summary>
@@ -180,3 +170,36 @@
 
 ------------------------------------------------------------------------------------------
 
+### Post / Update scores and quizzes, videos attributes
+
+<details>
+ <summary><code>POST</code> <code><b>/{quiId}</b></code> <code>(set the score of the selected quiz for the connected user)</code></summary>
+
+#### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | quizId    | required  | int                     | The specific quiz id                                                  |
+
+
+
+#### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | string                            | Score saved successfully                                            |
+> | `500`         | string                            | Error saving score                                                  |
+> | `400`         | `json`                            | `{"timestamp": {string}, "status": 400, "error": "Bad Request", "path": "/formation/quiz/score"}`                                                 |
+
+
+#### Example cURL
+
+> ```javascript
+>  curl -L -X POST "http://localhost:8080/formation/quiz/score" -H "Authorization: Bearer {jwt}" -H "Content-Type: application/json" --data-raw "{\"userEmail\": \"email.test@gmail.com\",\"quizId\": 1,\"score\": 2}"
+> ```
+
+</details>
+
+
+
+------------------------------------------------------------------------------------------
