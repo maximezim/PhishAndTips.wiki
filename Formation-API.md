@@ -14,7 +14,7 @@
 > |---------------|-----------------------------------|---------------------------------------------------------------------|
 > | `200`         | `json`                            | [{"id": .., "name": .., "description": ..}, ...]                    |
 
-##### Example cURL
+#### Example cURL
 
 > ```javascript
 >  curl --location 'http://localhost:8080/formation/formations' --header 'Authorization: Bearer {jwt}'
@@ -37,14 +37,14 @@
 > | None      | required  | int                     | formation id                                                          |
 
 
-##### Responses
+#### Responses
 
 > | http code     | content-type                      | response                                                            |
 > |---------------|-----------------------------------|---------------------------------------------------------------------|
 > | `200`         | `json`                            | {"id": .., "name": .., "description": ..}                           |
 > | `404`         | N/A                               | N/A                                                                 |
 
-##### Example cURL
+#### Example cURL
 
 > ```javascript
 >  curl --location 'http://localhost:8080/formation/{id}' --header 'Authorization: Bearer {jwt}'
