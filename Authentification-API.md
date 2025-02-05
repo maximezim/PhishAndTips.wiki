@@ -21,7 +21,32 @@
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/change-password' -H 'Authorization: Bearer {jwt} --data'
+>  curl -L -X POST 'http://localhost:8080/authenticate/change-password' -H 'Authorization: Bearer {jwt}' --data-raw "{"currentPassword": {string}, "newPassword": {string}"
+> ```
+
+</details>
+
+<details>
+ <summary><code>POST</code> <code><b>/</b></code> <code>(reset the user's password)</code></summary>
+
+#### Parameters
+
+> None
+
+
+#### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `string`                          | `Password reset successfully`                                       |
+> | `500`         | `string`                          | `Error sending email`                                               |
+
+
+
+#### Example cURL
+
+> ```javascript
+>  curl -L -X POST 'http://localhost:8080/authenticate/reset-password' -H 'Authorization: Bearer {jwt}' --data-raw "{"currentPassword": {string}, "newPassword": {string}"
 > ```
 
 </details>
