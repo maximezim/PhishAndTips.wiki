@@ -1,7 +1,7 @@
 ### Listing existing formations, quizzes and videos
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory formations details)</code></summary>
+ <summary><code>POST</code> <code><b>/</b></code> <code>(change the user's password)</code></summary>
 
 #### Parameters
 
@@ -12,12 +12,16 @@
 
 > | http code     | content-type                      | response                                                            |
 > |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `json`                            | `[{"id": {int}, "name": {string}, "description": {string}}, ...]`   |
+> | `200`         | `string`                          | `Password changed successfully`                                     |
+> | `400`         | `string`                          | `New password does not meet security requirements`                  |
+> | `401`         | `string`                          | `Current password is incorrect`                                     |
+
+
 
 #### Example cURL
 
 > ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/formations' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X POST 'http://localhost:8080/authenticate/change-password' -H 'Authorization: Bearer {jwt} --data'
 > ```
 
 </details>
@@ -48,3 +52,4 @@
 
 </details>
 
+------------------------------------------------------------------------------------------
