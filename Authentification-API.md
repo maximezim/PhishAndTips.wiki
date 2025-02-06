@@ -1,7 +1,7 @@
 ### Listing existing formations, quizzes and videos
 
 <details>
- <summary><code>POST</code> <code><b>/</b></code> <code>(change the user's password)</code></summary>
+ <summary><code>POST</code> <code><b>/change-password</b></code> <code>(change the user's password)</code></summary>
 
 #### Parameters
 
@@ -29,7 +29,7 @@
 </details>
 
 <details>
- <summary><code>POST</code> <code><b>?{email}</b></code> <code>(reset the requested user password)</code></summary>
+ <summary><code>POST</code> <code><b>/reset-password?{email}</b></code> <code>(reset the requested user password)</code></summary>
 
 #### Parameters
 
@@ -57,7 +57,7 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(return true if the current user needs to change his password, false otherwise)</code></summary>
+ <summary><code>GET</code> <code><b>/need-change-password</b></code> <code>(return true if the current user needs to change his password, false otherwise)</code></summary>
 
 #### Parameters
 
@@ -82,7 +82,7 @@
 </details>
 
 <details>
- <summary><code>POST</code> <code><b>?{email}</b></code> <code>(delete the request user)</code></summary>
+ <summary><code>POST</code> <code><b>/delete-user?{email}</b></code> <code>(delete the request user)</code></summary>
 
 #### Parameters
 
@@ -107,7 +107,7 @@
 
 </details>
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(export users in csv file)</code></summary>
+ <summary><code>GET</code> <code><b>/export-users</b></code> <code>(export users in csv file)</code></summary>
 
 #### Parameters
 
