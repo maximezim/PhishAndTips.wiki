@@ -1,12 +1,11 @@
 ### Listing existing formations, quizzes and videos
 
 <details>
- <summary><code>POST</code> <code><b>/change-password</b></code> <code>(change the user's password)</code></summary>
+ <summary><code>POST</code> <code><b>/change-password</b></code> <code>(update the user's password associated with the JWT)</code></summary>
 
 #### Parameters
 
 > None
-
 
 #### Responses
 
@@ -17,13 +16,10 @@
 > | `401`         | `string`                          | `Current password is incorrect`                                     |
 > | `404`         | `string`                          | `User not found`                                                    |
 
-
-
-
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/change-password' -H 'Authorization: Bearer {jwt}' --data-raw "{"currentPassword": {string}, "newPassword": {string}}"
+>  curl -L -X POST 'http://localhost:8080/authenticate/change-password' -H 'Authorization: Bearer {JWT}' --data-raw "{"currentPassword": {string}, "newPassword": {string}}"
 > ```
 
 </details>
@@ -37,7 +33,6 @@
 > |-------------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | email       | required  | int                     | The specific user email                                               |
 
-
 #### Responses
 
 > | http code     | content-type                      | response                                                            |
@@ -46,23 +41,20 @@
 > | `404`         | `string`                          | `User not found`                                                    |
 > | `500`         | `string`                          | `Error sending email`                                               |
 
-
-
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/reset-password?{email}' -H 'Authorization: Bearer {jwt}' 
+>  curl -L -X POST 'http://localhost:8080/authenticate/reset-password?{email}' -H 'Authorization: Bearer {JWT}' 
 > ```
 
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/need-change-password</b></code> <code>(return true if the current user needs to change his password, false otherwise)</code></summary>
+ <summary><code>GET</code> <code><b>/need-change-password</b></code> <code>(return true if the user associated with the JWT needs to change his password, false otherwise)</code></summary>
 
 #### Parameters
 
 > None
-
 
 #### Responses
 
@@ -71,12 +63,10 @@
 > | `200`         | `string`                          | `True or False`                                                     |
 > | `404`         | `string`                          | `User not found`                                                    |
 
-
-
 #### Example cURL
 
 > ```javascript
->  curl -L -X GET 'http://localhost:8080/authenticate/need-change-password' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X GET 'http://localhost:8080/authenticate/need-change-password' -H 'Authorization: Bearer {JWT}'
 > ```
 
 </details>
@@ -84,7 +74,7 @@
 <details>
  <summary><code>POST</code> <code><b>/delete-user?{email}</b></code> <code>(delete the request user)</code></summary>
 
-#### Allowed roles
+#### Allowed role
 
 > `ADMIN`
 
@@ -94,7 +84,6 @@
 > |-------------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | email       | required  | string                  | The specific user email                                               |
 
-
 #### Responses
 
 > | http code     | content-type                      | response                                                            |
@@ -102,11 +91,10 @@
 > | `200`         | `string`                          | `User deleted successfully`                                         |
 > | `404`         | `string`                          | `User not found`                                                    |
 
-
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/delete-user?{email}' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X POST 'http://localhost:8080/authenticate/delete-user?{email}' -H 'Authorization: Bearer {JWT}'
 > ```
 
 </details>
@@ -114,14 +102,13 @@
 <details>
  <summary><code>GET</code> <code><b>/export-users</b></code> <code>(export users in csv file)</code></summary>
 
-#### Allowed roles
+#### Allowed role
 
 > `ADMIN`
 
 #### Parameters
 
 > None
-
 
 #### Responses
 
@@ -130,27 +117,24 @@
 > | `200`         | `csv`                             | `Users' info`                                                       |
 > | `500`         | `string`                          | `Error exporting users: {error message}`                            |
 
-
-
 #### Example cURL
 
 > ```javascript
->  curl -L -X GET 'http://localhost:8080/authenticate/export-users' -H 'Authorization: Bearer {jwt}'
+>  curl -L -X GET 'http://localhost:8080/authenticate/export-users' -H 'Authorization: Bearer {JWT}'
 > ```
 
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/register</b></code> <code>(register a new user)</code></summary>
+ <summary><code>POST</code> <code><b>/register</b></code> <code>(register a new user)</code></summary>
 
-#### Allowed roles
+#### Allowed role
 
 > `ADMIN`
 
 #### Parameters
 
 > None
-
 
 #### Responses
 
@@ -160,13 +144,32 @@
 > | `409`         | `string`                          | `User already exists`                                               |
 > | `500`         | `string`                          | `Error sending email`                                               |
 
+#### Example cURL
 
+> ```javascript
+>  curl -L -X POST 'http://localhost:8080/authenticate/register' -H 'Authorization: Bearer {JWT}' --body-raw "{'firstName': {string}, 'lastName': {string}, 'email': {string}, 'position': {string}, 'role': {ADMIN or USER}}"
+> ```
 
+</details>
+
+<details>
+ <summary><code>GET</code> <code><b>/get-user</b></code> <code>(return the user's infos associated with the JWT)</code></summary>
+
+#### Parameters
+
+> None
+
+#### Responses
+
+> | http code     | content-type                      | response                                                                        |
+> |---------------|-----------------------------------|---------------------------------------------------------------------------------|
+> | `200`         | `json`                            | `{"id": {int}, "firstName": {string}, "lastName": {string}, "email": {string}, "position": {string}, "role": {ADMIN or USER}}`                                                                                         |
+> | `404`         | `string`                          | `User not found`                                                                |
 
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/register' -H 'Authorization: Bearer {jwt}' --body-raw
+>  curl -L -X GET 'http://localhost:8080/authenticate/get-user' -H 'Authorization: Bearer {JWT}'
 > ```
 
 </details>
