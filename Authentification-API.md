@@ -15,6 +15,8 @@
 > | `200`         | `string`                          | `Password changed successfully`                                     |
 > | `400`         | `string`                          | `New password does not meet security requirements`                  |
 > | `401`         | `string`                          | `Current password is incorrect`                                     |
+> | `404`         | `string`                          | `User not found`                                                    |
+
 
 
 
@@ -27,11 +29,13 @@
 </details>
 
 <details>
- <summary><code>POST</code> <code><b>/</b></code> <code>(reset the user's password)</code></summary>
+ <summary><code>POST</code> <code><b>?{email}</b></code> <code>(reset the requested user password)</code></summary>
 
 #### Parameters
 
-> None
+> | name        |  type     | data type               | description                                                           |
+> |-------------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | email       | required  | int                     | The specific user email                                               |
 
 
 #### Responses
@@ -39,6 +43,7 @@
 > | http code     | content-type                      | response                                                            |
 > |---------------|-----------------------------------|---------------------------------------------------------------------|
 > | `200`         | `string`                          | `Password reset successfully`                                       |
+> | `404`         | `string`                          | `User not found`                                                    |
 > | `500`         | `string`                          | `Error sending email`                                               |
 
 
@@ -46,13 +51,13 @@
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/reset-password' -H 'Authorization: Bearer {jwt}' --data-raw "{"email": {string}}"
+>  curl -L -X POST 'http://localhost:8080/authenticate/reset-password?{email}' -H 'Authorization: Bearer {jwt}' 
 > ```
 
 </details>
 
 <details>
- <summary><code>POST</code> <code><b>/</b></code> <code>(reset the user's password)</code></summary>
+ <summary><code>GET</code> <code><b>/</b></code> <code>(return true if the current user needs to change his password, false otherwise)</code></summary>
 
 #### Parameters
 
@@ -63,15 +68,65 @@
 
 > | http code     | content-type                      | response                                                            |
 > |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `string`                          | `Password reset successfully`                                       |
-> | `500`         | `string`                          | `Error sending email`                                               |
+> | `200`         | `string`                          | `True or False`                                                     |
+> | `404`         | `string`                          | `User not found`                                                    |
 
 
 
 #### Example cURL
 
 > ```javascript
->  curl -L -X POST 'http://localhost:8080/authenticate/need-change-password' -H 'Authorization: Bearer {jwt}' --data-raw "{"email": {string}}"
+>  curl -L -X GET 'http://localhost:8080/authenticate/need-change-password' -H 'Authorization: Bearer {jwt}'
+> ```
+
+</details>
+
+<details>
+ <summary><code>POST</code> <code><b>/{email}</b></code> <code>(delete the request user)</code></summary>
+
+#### Parameters
+
+> | name        |  type     | data type               | description                                                           |
+> |-------------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | email       | required  | string                  | The specific user email                                               |
+
+
+#### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `string`                          | `User deleted successfully`                                         |
+> | `404`         | `string`                          | `User not found`                                                    |
+
+
+#### Example cURL
+
+> ```javascript
+>  curl -L -X POST 'http://localhost:8080/authenticate/delete-user?{email}' -H 'Authorization: Bearer {jwt}'
+> ```
+
+</details>
+<details>
+ <summary><code>GET</code> <code><b>/</b></code> <code>(export users in csv file)</code></summary>
+
+#### Parameters
+
+> None
+
+
+#### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `csv`                             | `Users' info`                                                       |
+> | `500`         | `string`                          | `Error exporting users: {error message}`                            |
+
+
+
+#### Example cURL
+
+> ```javascript
+>  curl -L -X GET 'http://localhost:8080/authenticate/export-users' -H 'Authorization: Bearer {jwt}'
 > ```
 
 </details>
