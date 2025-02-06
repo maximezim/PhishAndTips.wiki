@@ -82,7 +82,7 @@
 </details>
 
 <details>
- <summary><code>POST</code> <code><b>/{email}</b></code> <code>(delete the request user)</code></summary>
+ <summary><code>POST</code> <code><b>?{email}</b></code> <code>(delete the request user)</code></summary>
 
 #### Parameters
 
