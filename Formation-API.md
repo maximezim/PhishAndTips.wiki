@@ -1,7 +1,7 @@
 ### Listing existing formations, quizzes and videos
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory formations details)</code></summary>
+ <summary><code>GET</code> <code><b>/formations</b></code> <code>(gets all in-memory formations details)</code></summary>
 
 #### Parameters
 
@@ -49,7 +49,7 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory quizzes details)</code></summary>
+ <summary><code>GET</code> <code><b>/quizzes</b></code> <code>(gets all in-memory quizzes details)</code></summary>
 
 #### Parameters
 
@@ -71,7 +71,7 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/{quizId}</b></code> <code>(gets details about the quiz requested)</code></summary>
+ <summary><code>GET</code> <code><b>quiz/{quizId}</b></code> <code>(gets details about the quiz requested)</code></summary>
 
 #### Parameters
 
@@ -97,7 +97,7 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets all the quiz scores of the connected user)</code></summary>
+ <summary><code>GET</code> <code><b>/quizzes/scores</b></code> <code>(gets all the quiz scores of the connected user)</code></summary>
 
 #### Parameters
 
@@ -120,7 +120,7 @@
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/{quizId}</b></code> <code>(gets the selected quiz score of the connected user)</code></summary>
+ <summary><code>GET</code> <code><b>quiz/score/{quizId}</b></code> <code>(gets the selected quiz score of the connected user)</code></summary>
 
 #### Parameters
 
@@ -147,7 +147,7 @@
 
 
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory videos details)</code></summary>
+ <summary><code>GET</code> <code><b>/videos</b></code> <code>(gets all in-memory videos details)</code></summary>
 
 #### Parameters
 
@@ -173,7 +173,7 @@
 ### Post / Update scores and quizzes, videos attributes
 
 <details>
- <summary><code>POST</code> <code><b>/{quiId}</b></code> <code>(set the score of the selected quiz for the connected user)</code></summary>
+ <summary><code>POST</code> <code><b>/quiz/score/{quiId}</b></code> <code>(set the score of the selected quiz for the connected user)</code></summary>
 
 #### Parameters
 
