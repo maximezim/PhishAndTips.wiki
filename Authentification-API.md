@@ -84,6 +84,10 @@
 <details>
  <summary><code>POST</code> <code><b>/delete-user?{email}</b></code> <code>(delete the request user)</code></summary>
 
+#### Allowed roles
+
+> `ADMIN`
+
 #### Parameters
 
 > | name        |  type     | data type               | description                                                           |
@@ -106,8 +110,13 @@
 > ```
 
 </details>
+
 <details>
  <summary><code>GET</code> <code><b>/export-users</b></code> <code>(export users in csv file)</code></summary>
+
+#### Allowed roles
+
+> `ADMIN`
 
 #### Parameters
 
@@ -127,6 +136,37 @@
 
 > ```javascript
 >  curl -L -X GET 'http://localhost:8080/authenticate/export-users' -H 'Authorization: Bearer {jwt}'
+> ```
+
+</details>
+
+<details>
+ <summary><code>GET</code> <code><b>/register</b></code> <code>(register a new user)</code></summary>
+
+#### Allowed roles
+
+> `ADMIN`
+
+#### Parameters
+
+> None
+
+
+#### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `string`                          | `User registered successfully`                                      |
+> | `409`         | `string`                          | `User already exists`                                               |
+> | `500`         | `string`                          | `Error sending email`                                               |
+
+
+
+
+#### Example cURL
+
+> ```javascript
+>  curl -L -X POST 'http://localhost:8080/authenticate/register' -H 'Authorization: Bearer {jwt}' --body-raw
 > ```
 
 </details>
