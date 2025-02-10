@@ -50,7 +50,7 @@ Ce tutoriel vous guide pour modifier un quiz existant et y ajouter une nouvelle 
     "choices": ["Option 1", "Option 2", "Option 3"],
     "correctAnswer": "Option 1"
   }
-> Remarque : pour le type `"checkbox"` la valeur `"other"` est ajoutée parmi les `"correctAnswer"`par défaut, veillez à le retirer directement dans le fichier `json` si vous ne souhaitez pas l'inclure aux réponses de la question, cela pourrait fausser les bonnes réponses souhaitées.
+> Remarque : pour le type `"checkbox"` la valeur `"other"` est parfois ajoutée parmi les `"correctAnswer"`par défaut, veillez à le retirer directement dans le fichier `json` si vous ne souhaitez pas l'inclure aux réponses de la question, cela pourrait fausser les bonnes réponses souhaitées.
 
 
 - **Eléments essentiels à la construction de la question**
