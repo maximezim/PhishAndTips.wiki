@@ -91,6 +91,8 @@ L'attribut `"visible": true or false"` vous permettra de définir si l'informati
     "description": "Détail sur la réponse apportée à la question 7.",
     "hideNumber": true
     }
+
+> Remarque : Ce type de question permet également de créer les contextes associés aux questions. N'hésitez pas à en rajouter si besoin en précisant dans le nom de la question "expression" : `"contextX"` X le numéro correspondant à la question du quiz.
 ### 4. Ajouter une Question de Type Image ou Vidéo pour une illustration de la question : 
 De la même manière que pour les sections d'informations, les mêmes règles de numérotation doivent être suivies. L'image peut être ajoutée en-dessus ou en-dessous de la question en fonction des besoins.
 
