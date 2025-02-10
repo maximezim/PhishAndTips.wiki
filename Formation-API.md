@@ -1,205 +1,328 @@
-### Listing existing formations, quizzes and videos
+# API Documentation
+
+This documentation provides details about all available endpoints related to formations, quizzes, videos, and badges. Endpoints are grouped into the following categories:
+
+- [Formation Endpoints](#formation-endpoints)
+- [Quiz Endpoints](#quiz-endpoints)
+- [Video Endpoints](#video-endpoints)
+- [Badge Endpoints](#badge-endpoints)
+
+_Note: The user's email is extracted from the JWT, so there is no need to supply it via a header._
+
+---
+
+## Formation Endpoints
 
 <details>
- <summary><code>GET</code> <code><b>/formations</b></code> <code>(gets all in-memory formations details)</code></summary>
+  <summary><code>GET</code> <code><b>/formation/formations</b></code> <code>(gets all in-memory formations details)</code></summary>
 
 #### Parameters
 
 > None
 
-
 #### Responses
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `json`                            | `[{"id": {int}, "name": {string}, "description": {string}}, ...]`   |
+> | HTTP Code | Content-Type | Response                                                                 |
+> |-----------|--------------|--------------------------------------------------------------------------|
+> | `200`     | `json`       | `[{"id": int, "name": "string", "description": "string", ...}, ...]`     |
 
 #### Example cURL
 
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/formations' -H 'Authorization: Bearer {jwt}'
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/formations' \
+> -H 'Authorization: Bearer {jwt}'
 > ```
-
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>/{formationId}</b></code> <code>(gets details about the formation requested)</code></summary>
+  <summary><code>GET</code> <code><b>/formation/{formationId}</b></code> <code>(gets details about the formation requested)</code></summary>
 
 #### Parameters
 
-
-> | name        |  type     | data type               | description                                                           |
-> |-------------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | formationId | required  | int                     | The specific formation id                                             |
-
+> | Name         | Type     | Data Type | Description                        |
+> |--------------|----------|-----------|------------------------------------|
+> | formationId  | required | int       | The specific formation id          |
 
 #### Responses
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `json`                            | `{"id": {int}, "name": {string}, "description": {string}}`          |
-> | `404`         | N/A                               |                                                                     |
+> | HTTP Code | Content-Type | Response                                                                  |
+> |-----------|--------------|---------------------------------------------------------------------------|
+> | `200`     | `json`       | `{"id": int, "name": "string", "description": "string", ...}`             |
+> | `404`     | `string`     | `Formation not found`                                                     |
 
 #### Example cURL
 
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/{formationId}' -H 'Authorization: Bearer {jwt}'
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/{formationId}' \
+> -H 'Authorization: Bearer {jwt}'
 > ```
-
 </details>
 
-<details>
- <summary><code>GET</code> <code><b>/quizzes</b></code> <code>(gets all in-memory quizzes details)</code></summary>
+---
 
-#### Parameters
-
-> None
-
-
-#### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `json`                            | `[{"id": {int}, "json": {string}}, ...]`                            |
-
-#### Example cURL
-
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/quizzes' -H 'Authorization: Bearer {jwt}'
-> ```
-
-</details>
+## Quiz Endpoints
 
 <details>
- <summary><code>GET</code> <code><b>quiz/{quizId}</b></code> <code>(gets details about the quiz requested)</code></summary>
-
-#### Parameters
-
-
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | quizId    | required  | int                     | The specific quiz id                                                  |
-
-
-#### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `json`                            | `{"id": {int}, "json": {string}}`                                   |
-> | `404`         | N/A                               | N/A                                                                 |
-
-#### Example cURL
-
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/quiz/{quizId}' -H 'Authorization: Bearer {jwt}'
-> ```
-
-</details>
-
-<details>
- <summary><code>GET</code> <code><b>/quizzes/scores</b></code> <code>(gets all the quiz scores of the connected user)</code></summary>
+  <summary><code>GET</code> <code><b>/formation/quizzes</b></code> <code>(gets all in-memory quizzes details)</code></summary>
 
 #### Parameters
 
 > None
 
-
 #### Responses
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `json`                            | [{"userEmail": {string}, "quizId": {int}, "score": {float}}, ...]   |
-> | `404`         | N/A                               | N/A                                                                 |
+> | HTTP Code | Content-Type | Response                                                                  |
+> |-----------|--------------|---------------------------------------------------------------------------|
+> | `200`     | `json`       | `[{"id": int, "json": "string", ...}, ...]`                               |
 
 #### Example cURL
 
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/quizzes/scores' -H 'Authorization: Bearer {jwt}'
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/quizzes' \
+> -H 'Authorization: Bearer {jwt}'
 > ```
-
 </details>
 
 <details>
- <summary><code>GET</code> <code><b>quiz/score/{quizId}</b></code> <code>(gets the selected quiz score of the connected user)</code></summary>
+  <summary><code>GET</code> <code><b>/formation/quiz/{quizId}</b></code> <code>(gets details about the quiz requested)</code></summary>
 
 #### Parameters
 
-
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | quizId    | required  | int                     | The specific quiz id                                                  |
-
+> | Name    | Type     | Data Type | Description                      |
+> |---------|----------|-----------|----------------------------------|
+> | quizId  | required | int       | The specific quiz id             |
 
 #### Responses
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `float`                           | The corresponding float                                             |
-> | `404`         | N/A                               | N/A                                                                 |
+> | HTTP Code | Content-Type | Response                                                     |
+> |-----------|--------------|--------------------------------------------------------------|
+> | `200`     | `json`       | `{"id": int, "json": "string", ...}`                         |
+> | `404`     | `string`     | `Quiz not found`                                             |
 
 #### Example cURL
 
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/quiz/score/{quizId}' -H 'Authorization: Bearer {jwt}'
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/quiz/{quizId}' \
+> -H 'Authorization: Bearer {jwt}'
 > ```
-
 </details>
 
+<details>
+  <summary><code>POST</code> <code><b>/formation/quiz/score</b></code> <code>(save user score for a quiz)</code></summary>
+
+#### Parameters
+
+> The request body must be a JSON object containing:
+> 
+> | Name      | Type     | Data Type | Description                                          |
+> |-----------|----------|-----------|------------------------------------------------------|
+> | userEmail | required | string    | The email of the user (extracted from JWT)           |
+> | quizId    | required | int       | The id of the quiz                                   |
+> | score     | required | float     | The score (must be between 0 and 1)                  |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                           |
+> |-----------|--------------|------------------------------------|
+> | `200`     | `string`     | `Score saved successfully`         |
+> | `400`     | `string`     | `Invalid request` or `Score must be between 0 and 1` |
+> | `500`     | `string`     | `Error saving score`               |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X POST 'http://localhost:8080/formation/quiz/score' \
+> -H 'Authorization: Bearer {jwt}' \
+> -H 'Content-Type: application/json' \
+> --data-raw '{"userEmail": "email.test@gmail.com", "quizId": 1, "score": 0.8}'
+> ```
+</details>
 
 <details>
- <summary><code>GET</code> <code><b>/videos</b></code> <code>(gets all in-memory videos details)</code></summary>
+  <summary><code>GET</code> <code><b>/formation/quizzes/scores</b></code> <code>(gets all the quiz scores of the connected user)</code></summary>
+
+#### Parameters
+
+> None (User email is extracted from the JWT)
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                                        |
+> |-----------|--------------|---------------------------------------------------------------------------------|
+> | `200`     | `json`       | `[{"userEmail": "string", "quizId": int, "score": float}, ...]`                  |
+> | `404`     | N/A          | Not Found (if no scores exist)                                                  |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/quizzes/scores' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+<details>
+  <summary><code>GET</code> <code><b>/formation/quiz/score/{quiz_id}</b></code> <code>(gets the selected quiz score of the connected user)</code></summary>
+
+#### Parameters
+
+> | Name     | Type     | Data Type | Description                                             |
+> |----------|----------|-----------|---------------------------------------------------------|
+> | quiz_id  | required | int       | The specific quiz id                                    |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                |
+> |-----------|--------------|-----------------------------------------|
+> | `200`     | `json`       | The score as a float                    |
+> | `404`     | `string`     | `Score not found`                       |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/quiz/score/{quiz_id}' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+---
+
+## Video Endpoints
+
+<details>
+  <summary><code>GET</code> <code><b>/formation/videos</b></code> <code>(gets all in-memory videos details)</code></summary>
 
 #### Parameters
 
 > None
 
-
 #### Responses
 
-> | http code     | content-type                      | response                                                                          |
-> |---------------|-----------------------------------|-----------------------------------------------------------------------------------|
-> | `200`         | `json`                            | [{"id": {int}, "title": {string}, "description": {string}, "url": {string}}, ...] |
+> | HTTP Code | Content-Type | Response                                                                           |
+> |-----------|--------------|------------------------------------------------------------------------------------|
+> | `200`     | `json`       | `[{"id": int, "title": "string", "description": "string", "url": "string", ...}, ...]` |
 
 #### Example cURL
 
-> ```javascript
->  curl -L -X GET 'http://localhost:8080/formation/videos' -H 'Authorization: Bearer {jwt}'
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/videos' \
+> -H 'Authorization: Bearer {jwt}'
 > ```
-
 </details>
 
-------------------------------------------------------------------------------------------
-
-### Post / Update scores and quizzes, videos attributes
-
 <details>
- <summary><code>POST</code> <code><b>/quiz/score/{quiId}</b></code> <code>(set the score of the selected quiz for the connected user)</code></summary>
+  <summary><code>POST</code> <code><b>/formation/video/watched/{videoId}</b></code> <code>(marks a video as watched for the connected user)</code></summary>
 
 #### Parameters
 
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | quizId    | required  | int                     | The specific quiz id                                                  |
-
-
+> | Name    | Type     | Data Type | Description                     |
+> |---------|----------|-----------|---------------------------------|
+> | videoId | required | int       | The specific video id           |
 
 #### Responses
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | string                            | Score saved successfully                                            |
-> | `500`         | string                            | Error saving score                                                  |
-> | `400`         | `json`                            | `{"timestamp": {string}, "status": 400, "error": "Bad Request", "path": "/formation/quiz/score"}`                                                 |
-
+> | HTTP Code | Content-Type | Response          |
+> |-----------|--------------|-------------------|
+> | `200`     | `string`     | `Video watched`   |
+> | `404`     | `string`     | `Video not found` |
 
 #### Example cURL
 
-> ```javascript
->  curl -L -X POST "http://localhost:8080/formation/quiz/score" -H "Authorization: Bearer {jwt}" -H "Content-Type: application/json" --data-raw "{\"userEmail\": \"email.test@gmail.com\",\"quizId\": 1,\"score\": 2}"
+> ```bash
+> curl -L -X POST 'http://localhost:8080/formation/video/watched/1' \
+> -H 'Authorization: Bearer {jwt}'
 > ```
-
 </details>
 
+<details>
+  <summary><code>GET</code> <code><b>/formation/videos/watched</b></code> <code>(gets all videos watched by the connected user)</code></summary>
 
+#### Parameters
 
-------------------------------------------------------------------------------------------
+> None (User email is extracted from the JWT)
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                         |
+> |-----------|--------------|------------------------------------------------------------------|
+> | `200`     | `json`       | `[{"id": int, "title": "string", "description": "string", "url": "string", ...}, ...]` |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/videos/watched' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+---
+
+## Badge Endpoints
+
+<details>
+  <summary><code>POST</code> <code><b>/formation/badge/claim/{badgeId}</b></code> <code>(claim a badge for the connected user)</code></summary>
+
+#### Parameters
+
+> | Name    | Type     | Data Type | Description                   |
+> |---------|----------|-----------|-------------------------------|
+> | badgeId | required | int       | The specific badge id         |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                       |
+> |-----------|--------------|----------------------------------------------------------------|
+> | `200`     | `json`       | JSON representation of the claimed badge                       |
+> | `404`     | `string`     | `Badge not found`                                              |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X POST 'http://localhost:8080/formation/badge/claim/1' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+<details>
+  <summary><code>GET</code> <code><b>/formation/badge/all</b></code> <code>(gets all badges for the connected user)</code></summary>
+
+#### Parameters
+
+> None (User email is extracted from the JWT)
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                              |
+> |-----------|--------------|-------------------------------------------------------|
+> | `200`     | `json`       | `[{"id": int, "name": "string", "description": "string", ...}, ...]` |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/badge/all' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+<details>
+  <summary><code>GET</code> <code><b>/formation/badge/{badgeId}</b></code> <code>(gets details about the badge requested)</code></summary>
+
+#### Parameters
+
+> | Name    | Type     | Data Type | Description                      |
+> |---------|----------|-----------|----------------------------------|
+> | badgeId | required | int       | The specific badge id            |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                        |
+> |-----------|--------------|-----------------------------------------------------------------|
+> | `200`     | `json`       | `{"id": int, "name": "string", "description": "string", ...}`     |
+> | `404`     | `string`     | `Badge not found`                                               |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X GET 'http://localhost:8080/formation/badge/1' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
