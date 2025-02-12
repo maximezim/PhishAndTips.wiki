@@ -134,7 +134,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 > curl -L -X POST 'http://localhost:8080/formation/quiz/score' \
 > -H 'Authorization: Bearer {jwt}' \
 > -H 'Content-Type: application/json' \
-> --data-raw '{"userEmail": "email.test@gmail.com", "quizId": 1, "score": 0.8}'
+> --data-raw '{"quizId": 1, "score": 0.8}'
 > ```
 </details>
 
@@ -324,5 +324,145 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 > ```bash
 > curl -L -X GET 'http://localhost:8080/formation/badge/1' \
 > -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+---
+
+## Admin Endpoints
+
+For the `/admin/formation/**` endpoints, the allowed roles are `ADMIN`.
+
+<details>
+  <summary><code>PUT</code> <code><b>/admin/formation/quiz/{quizId}</b></code> <code>(update a quiz)</code></summary>
+
+#### Parameters
+
+> | Name    | Type     | Data Type | Description                      |
+> |---------|----------|-----------|----------------------------------|
+> | quizId  | required | int       | The specific quiz id             |
+> | quiz    | required | JSON      | The quiz details to update       |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                     |
+> |-----------|--------------|--------------------------------------------------------------|
+> | `200`     | `string`     | `Quiz updated successfully`                                  |
+> | `404`     | `string`     | `Quiz not found`                                             |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X PUT 'http://localhost:8080/admin/formation/quiz/{quizId}' \
+> -H 'Authorization: Bearer {jwt}' \
+> -H 'Content-Type: application/json' \
+> --data-raw '{"json": "updated quiz details"}'
+> ```
+</details>
+
+<details>
+  <summary><code>POST</code> <code><b>/admin/formation/quiz</b></code> <code>(create a quiz)</code></summary>
+
+#### Parameters
+
+> | Name    | Type     | Data Type | Description                      |
+> |---------|----------|-----------|----------------------------------|
+> | quiz    | required | JSON      | The quiz details to create       |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                     |
+> |-----------|--------------|--------------------------------------------------------------|
+> | `200`     | `string`     | `Quiz created successfully`                                  |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X POST 'http://localhost:8080/admin/formation/quiz' \
+> -H 'Authorization: Bearer {jwt}' \
+> -H 'Content-Type: application/json' \
+> --data-raw '{"json": "new quiz details"}'
+> ```
+</details>
+
+<details>
+  <summary><code>POST</code> <code><b>/admin/formation/video/upload</b></code> <code>(upload a video)</code></summary>
+
+#### Parameters
+
+> | Name           | Type     | Data Type | Description                      |
+> |----------------|----------|-----------|----------------------------------|
+> | videoFile      | required | file      | The video file to upload         |
+> | thumbnailFile  | required | file      | The thumbnail file to upload     |
+> | captionFile    | optional | file      | The caption file to upload       |
+> | title          | required | string    | The title of the video           |
+> | description    | required | string    | The description of the video     |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                     |
+> |-----------|--------------|--------------------------------------------------------------|
+> | `200`     | `string`     | `Video uploaded successfully`                                |
+> | `500`     | `string`     | `Error uploading video`                                      |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X POST 'http://localhost:8080/admin/formation/video/upload' \
+> -H 'Authorization: Bearer {jwt}' \
+> -F 'videoFile=@/path/to/video.mp4' \
+> -F 'thumbnailFile=@/path/to/thumbnail.jpg' \
+> -F 'captionFile=@/path/to/caption.vtt' \
+> -F 'title=Video Title' \
+> -F 'description=Video Description'
+> ```
+</details>
+
+<details>
+  <summary><code>DELETE</code> <code><b>/admin/formation/video/{videoId}</b></code> <code>(delete a video)</code></summary>
+
+#### Parameters
+
+> | Name    | Type     | Data Type | Description                      |
+> |---------|----------|-----------|----------------------------------|
+> | videoId | required | int       | The specific video id            |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                     |
+> |-----------|--------------|--------------------------------------------------------------|
+> | `200`     | `string`     | `Video deleted successfully`                                 |
+> | `404`     | `string`     | `Video not found`                                            |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X DELETE 'http://localhost:8080/admin/formation/video/{videoId}' \
+> -H 'Authorization: Bearer {jwt}'
+> ```
+</details>
+
+<details>
+  <summary><code>POST</code> <code><b>/admin/formation/upload</b></code> <code>(upload a file)</code></summary>
+
+#### Parameters
+
+> | Name    | Type     | Data Type | Description                      |
+> |---------|----------|-----------|----------------------------------|
+> | file    | required | file      | The file to upload               |
+
+#### Responses
+
+> | HTTP Code | Content-Type | Response                                                     |
+> |-----------|--------------|--------------------------------------------------------------|
+> | `200`     | `string`     | The URL of the uploaded file                                 |
+> | `500`     | `string`     | `Error uploading file`                                       |
+
+#### Example cURL
+
+> ```bash
+> curl -L -X POST 'http://localhost:8080/admin/formation/upload' \
+> -H 'Authorization: Bearer {jwt}' \
+> -F 'file=@/path/to/file'
 > ```
 </details>
