@@ -16,6 +16,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>GET</code> <code><b>/formation/formations</b></code> <code>(gets all in-memory formations details)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
+
 #### Parameters
 
 > None
