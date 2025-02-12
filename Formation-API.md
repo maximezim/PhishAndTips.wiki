@@ -41,6 +41,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>GET</code> <code><b>/formation/{formationId}</b></code> <code>(gets details about the formation requested)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
+
 #### Parameters
 
 > | Name         | Type     | Data Type | Description                        |
@@ -69,6 +73,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>GET</code> <code><b>/formation/quizzes</b></code> <code>(gets all in-memory quizzes details)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
+
 #### Parameters
 
 > None
@@ -89,6 +97,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>GET</code> <code><b>/formation/quiz/{quizId}</b></code> <code>(gets details about the quiz requested)</code></summary>
+
+#### Allowed Role
+
+> `USER`, `ADMIN`
 
 #### Parameters
 
@@ -113,6 +125,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>POST</code> <code><b>/formation/quiz/score</b></code> <code>(save user score for a quiz)</code></summary>
+
+#### Allowed Role
+
+> `USER`, `ADMIN`
 
 #### Parameters
 
@@ -145,6 +161,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>GET</code> <code><b>/formation/quizzes/scores</b></code> <code>(gets all the quiz scores of the connected user)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
+
 #### Parameters
 
 > None (User email is extracted from the JWT)
@@ -166,6 +186,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>GET</code> <code><b>/formation/quiz/score/{quiz_id}</b></code> <code>(gets the selected quiz score of the connected user)</code></summary>
+
+#### Allowed Role
+
+> `USER`, `ADMIN`
 
 #### Parameters
 
@@ -194,6 +218,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>GET</code> <code><b>/formation/videos</b></code> <code>(gets all in-memory videos details)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
+
 #### Parameters
 
 > None
@@ -214,6 +242,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>POST</code> <code><b>/formation/video/watched/{videoId}</b></code> <code>(marks a video as watched for the connected user)</code></summary>
+
+#### Allowed Role
+
+> `USER`, `ADMIN`
 
 #### Parameters
 
@@ -238,6 +270,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>GET</code> <code><b>/formation/videos/watched</b></code> <code>(gets all videos watched by the connected user)</code></summary>
+
+#### Allowed Role
+
+> `USER`, `ADMIN`
 
 #### Parameters
 
@@ -264,6 +300,9 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>POST</code> <code><b>/formation/badge/claim/{badgeId}</b></code> <code>(claim a badge for the connected user)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
 #### Parameters
 
 > | Name    | Type     | Data Type | Description                   |
