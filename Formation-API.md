@@ -174,7 +174,6 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 > | HTTP Code | Content-Type | Response                                |
 > |-----------|--------------|-----------------------------------------|
 > | `200`     | `json`       | The score as a float                    |
-> | `404`     | `string`     | `Score not found`                       |
 
 #### Example cURL
 
@@ -272,7 +271,6 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 > | HTTP Code | Content-Type | Response                                                       |
 > |-----------|--------------|----------------------------------------------------------------|
 > | `200`     | `json`       | JSON representation of the claimed badge                       |
-> | `404`     | `string`     | `Badge not found`                                              |
 
 #### Example cURL
 
@@ -317,7 +315,6 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 > | HTTP Code | Content-Type | Response                                                        |
 > |-----------|--------------|-----------------------------------------------------------------|
 > | `200`     | `json`       | `{"id": int, "name": "string", "description": "string", ...}`     |
-> | `404`     | `string`     | `Badge not found`                                               |
 
 #### Example cURL
 
@@ -330,8 +327,6 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 ---
 
 ## Admin Endpoints
-
-For the `/admin/formation/**` endpoints, the allowed roles are `ADMIN`.
 
 <details>
   <summary><code>PUT</code> <code><b>/admin/formation/quiz/{quizId}</b></code> <code>(update a quiz)</code></summary>
