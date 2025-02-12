@@ -331,6 +331,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>PUT</code> <code><b>/admin/formation/quiz/{quizId}</b></code> <code>(update a quiz)</code></summary>
 
+#### Allowed Role
+
+> `ADMIN`
+
 #### Parameters
 
 > | Name    | Type     | Data Type | Description                      |
@@ -358,6 +362,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>POST</code> <code><b>/admin/formation/quiz</b></code> <code>(create a quiz)</code></summary>
 
+#### Allowed Role
+
+> `ADMIN`
+
 #### Parameters
 
 > | Name    | Type     | Data Type | Description                      |
@@ -382,6 +390,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>POST</code> <code><b>/admin/formation/video/upload</b></code> <code>(upload a video)</code></summary>
+
+#### Allowed Role
+
+> `ADMIN`
 
 #### Parameters
 
@@ -416,6 +428,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>DELETE</code> <code><b>/admin/formation/video/{videoId}</b></code> <code>(delete a video)</code></summary>
 
+#### Allowed Role
+
+> `ADMIN`
+
 #### Parameters
 
 > | Name    | Type     | Data Type | Description                      |
@@ -439,6 +455,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>POST</code> <code><b>/admin/formation/upload</b></code> <code>(upload a file)</code></summary>
+
+#### Allowed Role
+
+> `ADMIN`
 
 #### Parameters
 
