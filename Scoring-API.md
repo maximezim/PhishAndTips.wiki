@@ -6,8 +6,9 @@ For every endpoint, the request is routed through the gateway, thus the Bearer t
 The request header should include the following key-value pair:
 - `Authorization: Bearer <token>`
 - `Content-Type: application/json`
+Even if the header email is asked in the doc, if you're querying through the gateway, you **must** use the `Authorization` header instead of the `email` one.
 
-If you were to expose the ports of this API to curl it directly, you would need to instead of using the Bearer token, use the header `email` with the value of the user's email when told in the endpoint description.
+If you were to expose the ports of this API to curl it directly, you would need to instead of using the Bearer token, use the header `email` with the value of the user's email when told in the endpoint description. 
 
 ---
 
