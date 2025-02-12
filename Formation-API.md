@@ -326,6 +326,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 <details>
   <summary><code>GET</code> <code><b>/formation/badge/all</b></code> <code>(gets all badges for the connected user)</code></summary>
 
+#### Allowed Role
+
+> `USER`, `ADMIN`
+
 #### Parameters
 
 > None (User email is extracted from the JWT)
@@ -346,6 +350,10 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 
 <details>
   <summary><code>GET</code> <code><b>/formation/badge/{badgeId}</b></code> <code>(gets details about the badge requested)</code></summary>
+
+#### Allowed Role
+
+> `USER`, `ADMIN`
 
 #### Parameters
 
