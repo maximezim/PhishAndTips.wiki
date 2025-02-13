@@ -24,10 +24,10 @@ Once your environment variables are setup to your liking, you may proceed to the
 Phish & Tips' Docker Compose contains multiple different profiles depending on what you want to use.
 
 Here's a complete list of the current profiles : 
-- dev (Development)
-- prod (Production)
-- smtp (P&T's SMTP & Mail client)
-- s3 (P&T's S3)
+- `dev` (Development)
+- `prod` (Production)
+- `smtp` (P&T's SMTP & Mail client)
+- `s3` (P&T's S3)
 
 In order to use a profile you simply have to declare it in the `docker compose up` command with `--profile`.
 
