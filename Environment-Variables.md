@@ -19,7 +19,7 @@ ALLOWED_EMAIL_DOMAINS= #example.com,mail.com
 # ******** Formation Database Credentials ********
 ##################################################
 
-# Formation DB User and Password are required
+# Required: Formation DB User and Password
 FORMATION_PG_USER= #postgres
 FORMATION_PG_PASSWORD= #password
 
@@ -27,44 +27,44 @@ FORMATION_PG_PASSWORD= #password
 # ********** SMTP Server Configuration ***********
 ##################################################
 
-# SMTP Username and Password are required
+# Required: SMTP Username and Password
 SMTP_MAIL_USERNAME= #sender@example.com
 SMTP_MAIL_PASSWORD= #1234
 
-# SMTP Host, if not provided, mailserver will be used
+# Optional: SMTP Host, if not provided, mailserver will be used
 SMTP_HOST= #mailserver
 
-# SMTP Port, if not provided, 25 will be used
+# Optional: SMTP Port, if not provided, 25 will be used
 SMTP_PORT= #25
 
-# Email from address, if not provided, sender@example.com will be used
+# Optional: Email from address, if not provided, sender@example.com will be used
 SMTP_FROM= #sender@example.com
 
-# Enable TLS, if not provided, false will be used
+# Optional: Enable TLS, if not provided, false will be used
 SMTP_ENABLE_TLS= #false
 
 ##################################################
 # *************** S3 Configuration ***************
 ##################################################
 
-# Access Key and Secret Key are required
+# Required: Access Key and Secret Key
 S3_ACCESS_KEY= #accesskey
 S3_SECRET_KEY= #supersecretkey
 
-# External endpoint is optional, if not provided, local S3 will be used
+# Optional: External endpoint, if not provided, local S3 will be used
 S3_ENDPOINT=
 
-# Bucket is optional, if not provided, local S3 'assets' will be used
+# Optional: Bucket, if not provided, local S3 'assets' will be used
 S3_BUCKET=
 
 ##################################################
 # ************ GoPhish Configuration *************
 ##################################################
 
-# GoPhish API Key is required
+# Required: GoPhish API Key
 GOPHISH_API_KEY= #supersecretapikey
 
-# TRUE if TLS disabled, else FALSE (WARNING: Case sensitive)
+# Required: TRUE if TLS disabled, else FALSE (WARNING: Case sensitive)
 IGNORE_TLS_ERRORS= #TRUE
 
 ##################################################
