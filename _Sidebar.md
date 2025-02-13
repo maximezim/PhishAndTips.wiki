@@ -1,10 +1,10 @@
 # Menu
-* [English][en-home]
-    * [Getting Started][en-start]
-    * [Example ENV][en-env]
-* [Français][fr-home]
-    * [Commencer][fr-start]
-    * [ENV Exemple][fr-env]
+* [**English**][en-home]
+    * [**Getting Started**][en-start]
+    * [**Example ENV**][en-env]
+* [**Français**][fr-home]
+    * [**Commencer**][fr-start]
+    * [**ENV Exemple**][fr-env]
 
 [en-home]: https://github.com/maximezim/PhishAndTips/wiki
 [fr-home]: https://github.com/maximezim/PhishAndTips/wiki
