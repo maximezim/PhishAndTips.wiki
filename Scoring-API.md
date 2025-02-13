@@ -28,7 +28,7 @@ Returns a simple "pong" response confirming the service is running.
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/ping'
+curl -L -X GET 'http://localhost/v1/scoring/ping'
 ```
 </details>
 
@@ -46,7 +46,7 @@ curl -L -X GET 'http://localhost:8080/scoring/ping'
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/osint-results' \
+curl -L -X GET 'http://localhost/v1/scoring/osint-results' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -65,7 +65,7 @@ curl -L -X GET 'http://localhost:8080/scoring/osint-results' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/formations' \
+curl -L -X GET 'http://localhost/v1/scoring/formations' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -84,7 +84,7 @@ curl -L -X GET 'http://localhost:8080/scoring/formations' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/gophish-actions' \
+curl -L -X GET 'http://localhost/v1/scoring/gophish-actions' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -103,7 +103,7 @@ curl -L -X GET 'http://localhost:8080/scoring/gophish-actions' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/gophish-score' \
+curl -L -X GET 'http://localhost/v1/scoring/gophish-score' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -122,7 +122,7 @@ curl -L -X GET 'http://localhost:8080/scoring/gophish-score' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/osint-score' \
+curl -L -X GET 'http://localhost/v1/scoring/osint-score' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -141,7 +141,7 @@ curl -L -X GET 'http://localhost:8080/scoring/osint-score' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/formation-average' \
+curl -L -X GET 'http://localhost/v1/scoring/formation-average' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -160,7 +160,7 @@ curl -L -X GET 'http://localhost:8080/scoring/formation-average' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/total-score' \
+curl -L -X GET 'http://localhost/v1/scoring/total-score' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -179,7 +179,7 @@ curl -L -X GET 'http://localhost:8080/scoring/total-score' \
 
 **Example cURL:**
 ```bash
-curl -L -X GET 'http://localhost:8080/scoring/gophish-actions-count' \
+curl -L -X GET 'http://localhost/v1/scoring/gophish-actions-count' \
 -H 'email: user@example.com'
 ```
 </details>
@@ -207,7 +207,7 @@ All admin endpoints expect the request body to contain a JSON object with the ke
 
 **Example cURL:**
 ```bash
-curl -L -X POST 'http://localhost:8080/scoring/admin/total-score' \
+curl -L -X POST 'http://localhost/v1/scoring/admin/total-score' \
 -H 'Content-Type: application/json' \
 -d '{"email": "user@example.com"}'
 ```
@@ -230,7 +230,7 @@ curl -L -X POST 'http://localhost:8080/scoring/admin/total-score' \
 
 **Example cURL:**
 ```bash
-curl -L -X POST 'http://localhost:8080/scoring/admin/gophish-actions' \
+curl -L -X POST 'http://localhost/v1/scoring/admin/gophish-actions' \
 -H 'Content-Type: application/json' \
 -d '{"email": "user@example.com"}'
 ```
@@ -253,7 +253,7 @@ curl -L -X POST 'http://localhost:8080/scoring/admin/gophish-actions' \
 
 **Example cURL:**
 ```bash
-curl -L -X POST 'http://localhost:8080/scoring/admin/gophish-score' \
+curl -L -X POST 'http://localhost/v1/scoring/admin/gophish-score' \
 -H 'Content-Type: application/json' \
 -d '{"email": "user@example.com"}'
 ```
@@ -276,7 +276,7 @@ curl -L -X POST 'http://localhost:8080/scoring/admin/gophish-score' \
 
 **Example cURL:**
 ```bash
-curl -L -X POST 'http://localhost:8080/scoring/admin/osint-score' \
+curl -L -X POST 'http://localhost/v1/scoring/admin/osint-score' \
 -H 'Content-Type: application/json' \
 -d '{"email": "user@example.com"}'
 ```
@@ -299,7 +299,7 @@ curl -L -X POST 'http://localhost:8080/scoring/admin/osint-score' \
 
 **Example cURL:**
 ```bash
-curl -L -X POST 'http://localhost:8080/scoring/admin/gophish-actions-count' \
+curl -L -X POST 'http://localhost/v1/scoring/admin/gophish-actions-count' \
 -H 'Content-Type: application/json' \
 -d '{"email": "user@example.com"}'
 ```
@@ -322,7 +322,7 @@ curl -L -X POST 'http://localhost:8080/scoring/admin/gophish-actions-count' \
 
 **Example cURL:**
 ```bash
-curl -L -X POST 'http://localhost:8080/scoring/admin/formation-average' \
+curl -L -X POST 'http://localhost/v1/scoring/admin/formation-average' \
 -H 'Content-Type: application/json' \
 -d '{"email": "user@example.com"}'
 ```
