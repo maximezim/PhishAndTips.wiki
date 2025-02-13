@@ -27,7 +27,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/authenticate' \
+> curl -L -X POST 'http://localhost/v1/authenticate' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"email": "user@example.com", "password": "password"}'
 > ```
@@ -61,7 +61,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/authenticate/change-password' \
+> curl -L -X POST 'http://localhost/v1/authenticate/change-password' \
 > -H 'Authorization: Bearer {JWT}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"currentPassword": "currentPass", "newPassword": "NewPass123"}'
@@ -88,7 +88,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/authenticate/reset-password?email=user@example.com' \
+> curl -L -X POST 'http://localhost/v1/authenticate/reset-password?email=user@example.com' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -110,7 +110,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/authenticate/need-change-password' \
+> curl -L -X GET 'http://localhost/v1/authenticate/need-change-password' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -138,7 +138,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/authenticate/delete-user?email=user@example.com' \
+> curl -L -X POST 'http://localhost/v1/authenticate/delete-user?email=user@example.com' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -164,7 +164,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/authenticate/export-users' \
+> curl -L -X GET 'http://localhost/v1/authenticate/export-users' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -199,7 +199,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/authenticate/register' \
+> curl -L -X POST 'http://localhost/v1/authenticate/register' \
 > -H 'Authorization: Bearer {JWT}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"firstName": "John", "lastName": "Doe", "email": "john.doe@example.com", "position": "Manager", "role": "ADMIN"}'
@@ -223,7 +223,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/authenticate/get-user' \
+> curl -L -X GET 'http://localhost/v1/authenticate/get-user' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -244,7 +244,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/get-all-users' \
+> curl -L -X GET 'http://localhost/v1/get-all-users' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -270,7 +270,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/my-scan' \
+> curl -L -X GET 'http://localhost/v1/my-scan' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -299,7 +299,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/admin/scan' \
+> curl -L -X POST 'http://localhost/v1/admin/scan' \
 > -H 'Authorization: Bearer {JWT}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"email": "user@example.com"}'
@@ -322,7 +322,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/my-scan/new' \
+> curl -L -X POST 'http://localhost/v1/my-scan/new' \
 > -H 'Authorization: Bearer {JWT}'
 > ```
 </details>
@@ -350,7 +350,7 @@ This documentation provides details about all available endpoints. Endpoints are
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/admin/scan/new' \
+> curl -L -X POST 'http://localhost/v1/admin/scan/new' \
 > -H 'Authorization: Bearer {JWT}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"email": "user@example.com"}'
