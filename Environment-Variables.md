@@ -3,11 +3,11 @@
 # ********* Authentication Credentials **********
 #################################################
 
-# Authentication DB User and Password are required
+# Required: Authentication DB User and Password
 AUTH_PG_USER= #postgres
 AUTH_PG_PASSWORD= #password
 
-# Email & password for default Admin account
+# Optional: Email & password for default Admin account, defaults to admin@example.com:password
 # NOTE: You will be forced to change the password after 1st login
 DEFAULT_ADMIN_EMAIL= #admin@example.com
 DEFAULT_ADMIN_PASSWORD= #password
