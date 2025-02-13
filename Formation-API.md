@@ -33,7 +33,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/formations' \
+> curl -L -X GET 'http://localhost/v1/formation/formations' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -61,7 +61,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/{formationId}' \
+> curl -L -X GET 'http://localhost/v1/formation/{formationId}' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -90,7 +90,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/quizzes' \
+> curl -L -X GET 'http://localhost/v1/formation/quizzes' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -118,7 +118,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/quiz/{quizId}' \
+> curl -L -X GET 'http://localhost/v1/formation/quiz/{quizId}' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -151,7 +151,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/formation/quiz/score' \
+> curl -L -X POST 'http://localhost/v1/formation/quiz/score' \
 > -H 'Authorization: Bearer {jwt}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"quizId": 1, "score": 0.8}'
@@ -179,7 +179,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/quizzes/scores' \
+> curl -L -X GET 'http://localhost/v1/formation/quizzes/scores' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -206,7 +206,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/quiz/score/{quiz_id}' \
+> curl -L -X GET 'http://localhost/v1/formation/quiz/score/{quiz_id}' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -235,7 +235,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/videos' \
+> curl -L -X GET 'http://localhost/v1/formation/videos' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -263,7 +263,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/formation/video/watched/1' \
+> curl -L -X POST 'http://localhost/v1/formation/video/watched/1' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -288,7 +288,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/videos/watched' \
+> curl -L -X GET 'http://localhost/v1/formation/videos/watched' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -318,7 +318,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/formation/badge/claim/1' \
+> curl -L -X POST 'http://localhost/v1/formation/badge/claim/1' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -343,7 +343,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/badge/all' \
+> curl -L -X GET 'http://localhost/v1/formation/badge/all' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -370,7 +370,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X GET 'http://localhost:8080/formation/badge/1' \
+> curl -L -X GET 'http://localhost/v1/formation/badge/1' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -403,7 +403,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X PUT 'http://localhost:8080/admin/formation/quiz/{quizId}' \
+> curl -L -X PUT 'http://localhost/v1/admin/formation/quiz/{quizId}' \
 > -H 'Authorization: Bearer {jwt}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"json": "updated quiz details"}'
@@ -432,7 +432,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/admin/formation/quiz' \
+> curl -L -X POST 'http://localhost/v1/admin/formation/quiz' \
 > -H 'Authorization: Bearer {jwt}' \
 > -H 'Content-Type: application/json' \
 > --data-raw '{"json": "new quiz details"}'
@@ -466,7 +466,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/admin/formation/video/upload' \
+> curl -L -X POST 'http://localhost/v1/admin/formation/video/upload' \
 > -H 'Authorization: Bearer {jwt}' \
 > -F 'videoFile=@/path/to/video.mp4' \
 > -F 'thumbnailFile=@/path/to/thumbnail.jpg' \
@@ -499,7 +499,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X DELETE 'http://localhost:8080/admin/formation/video/{videoId}' \
+> curl -L -X DELETE 'http://localhost/v1/admin/formation/video/{videoId}' \
 > -H 'Authorization: Bearer {jwt}'
 > ```
 </details>
@@ -527,7 +527,7 @@ _Note: The user's email is extracted from the JWT, so there is no need to supply
 #### Example cURL
 
 > ```bash
-> curl -L -X POST 'http://localhost:8080/admin/formation/upload' \
+> curl -L -X POST 'http://localhost/v1/admin/formation/upload' \
 > -H 'Authorization: Bearer {jwt}' \
 > -F 'file=@/path/to/file'
 > ```
