@@ -1,4 +1,4 @@
-Ce tutoriel vous guide pour modifier un quiz existant et y ajouter une nouvelle question, ainsi qu'une question de type *expression* pour afficher le détail de la réponse.
+Ce tutoriel vous guide pour modifier un quiz existant et y ajouter une nouvelle question, ainsi qu'une question de type *expression* pour afficher le détail de la réponse. Il vous permettra également de créer un nouveau quiz, si besoin.
 
 ---
 
@@ -6,8 +6,7 @@ Ce tutoriel vous guide pour modifier un quiz existant et y ajouter une nouvelle 
 
 ### 1. Accéder à l'Éditeur
 
-- **Connectez-vous** à votre panel admin de la page de formation.
-- Cliquez sur le bouton **+** disponible dans le panel admin pour accéder à l'éditeur en ligne SurveyJS.
+- Cliquez sur le lien ci-après : https://surveyjs.io/create-free-survey pour accéder à l'éditeur en ligne SurveyJS.
 
 ---
 
@@ -106,16 +105,15 @@ Il faut également que l'image porte le même numéro que la question à laquell
     {
         "type": "image",
         "name": "image1 or video1",
-        "imageLink": "data:image/png;base64,à modifier pour la compréhension",
+        "imageLink": "/var/formation/data/quiz/img_ou_video/le_nom_de_la_photo_ou_video_déposée",
         "contentMode": "image or video",
         "imageHeight": "auto",
         "imageWidth": "25%"
     }
 
-> Remarque : Il est important d'adapter l'attribut `"inmageWidth"` pour faire en sorte que l'image ne prenne pas toute la page mais soit visible par l'utilisateur. Nous vous conseillons de lui attribuer une valeur allant de `10%` à `30%` selon les images utilisées.
+> Remarque : Il est important d'adapter l'attribut `"imageWidth"` pour faire en sorte que l'image ne prenne pas toute la page mais soit visible par l'utilisateur. Nous vous conseillons de lui attribuer une valeur allant de `10%` à `30%` selon les images utilisées pour avoir un rendu visuel exploitable.
 
-
-> Remarque : Voir procédure d'import de médias dans le projet
+> Remarque : Voir procédure d'import de médias dans le projet pour permettre le chargement des images.
 
 ### 6. Enregistrer et Intégrer le JSON Modifié
 
@@ -125,20 +123,20 @@ Une fois les modifications effectuées, vous devez enregistrer le fichier JSON m
 1. **Copier le JSON** depuis l'éditeur SurveyJS en cliquant sur l'onglet **JSON Editor** et en sélectionnant tout le contenu.
 2. **Enregistrer le fichier** en local avec le nom approprié, par exemple :  
    - `quiz_updated.json`
-3. **Introduire le fichier JSON dans le dossier X** :
+3. **Introduire le fichier JSON dans le dossier `"formation/data/quiz"`** :
    - Accédez au répertoire de votre projet contenant les quiz.
-   - Remplacez ou ajoutez le fichier JSON mis à jour dans **X**.
+   - Remplacez ou ajoutez le fichier JSON mis à jour dans `"formation/data/quiz"`.
 
 ### 7. Enregistrer et Vérifier l'Introduction de la Question
 
 #### Étapes :
-   - Relancer l’application ou recharger la page contenant le quiz.
+   - Relancer l’application en utilisant la procédure de construction du projet de nouveau.
    - Vérifier que la nouvelle question s'affiche bien avec le bon format et les bonnes options.
    - Tester la question en répondant et en s'assurant que tout fonctionne correctement.
 
 ### 8. Éléments de vérification :
-- **Fichiers JSON** : Vérifier qu'ils sont bien stockés dans le bon dossier et que la syntaxe JSON est correcte.
-- **Images & Médias** : S'assurer que les images et vidéos utilisées dans les questions sont bien référencées et accessibles au bon format (base 64).
+- **Fichiers JSON** : Vérifier qu'ils sont bien stockés dans le dossier `"formation/data/quiz"` et que la syntaxe JSON est correcte.
+- **Images & Médias** : S'assurer que les images et vidéos utilisées sont bien référencées et accessibles au bon format (base 64) en utilisant les liens de la manière décrite plus tôt : "/var/formation/data/quiz/`img ou video`/`le_nom_de_la_photo_ou_video_déposée`".
 - **Numérotation des questions** : Confirmer que les noms des nouvelles questions respectent la logique du quiz (`questionX`, `infoX`, `imageX`, `videoX` etc.).
 - **Affichage correct** : Vérifier que la question est bien visible et qu'elle ne cause pas d'erreurs d'affichage.
 - **Comportement interactif** : Tester la réponse pour s’assurer que la logique du quiz fonctionne comme prévu.
