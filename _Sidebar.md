@@ -20,5 +20,5 @@
 [fr-home]: https://github.com/maximezim/PhishAndTips/wiki
 [fr-start]: https://github.com/maximezim/PhishAndTips/wiki/Commencer
 [fr-env]: https://github.com/maximezim/PhishAndTips/wiki/ENV-Exemple
-[fr-tuto-quiz]: https://github.com/maximezim/PhishAndTips/wiki/Tutoriel---Ajouter-une-Question-%C3%A0-Votre-Quiz-Phish&Tips-via-l'%C3%89diteur-SurveyJS
+[fr-tuto-quiz]: https://github.com/maximezim/PhishAndTips/wiki/Tutoriel-%E2%80%90-Ajouter-une-Question-%C3%A0-Votre-Quiz-Phish&Tips-via-l'%C3%89diteur-SurveyJS
 [fr-tuto-video]: https://github.com/maximezim/PhishAndTips/wiki/Tuto-ajout-de-videos
