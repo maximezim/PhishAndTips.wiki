@@ -140,3 +140,5 @@ Une fois les modifications effectuées, vous devez enregistrer le fichier JSON m
 - **Numérotation des questions** : Confirmer que les noms des nouvelles questions respectent la logique du quiz (`questionX`, `infoX`, `imageX`, `videoX` etc.).
 - **Affichage correct** : Vérifier que la question est bien visible et qu'elle ne cause pas d'erreurs d'affichage.
 - **Comportement interactif** : Tester la réponse pour s’assurer que la logique du quiz fonctionne comme prévu.
+
+`En cas de problème n'hésitez pas à contacter l'un des membres de l'équipe projet afin de corriger le problème survenu.`
